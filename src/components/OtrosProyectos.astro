@@ -1,0 +1,39 @@
+---
+import { otrosProyectos } from '../data/otros';
+import Flecha from './Flecha.astro';
+---
+
+<section class="seccion" id="proyectos" aria-labelledby="proyectos-title">
+  <div class="contenedor">
+    <div class="section-bar" data-reveal>
+      <h2 id="proyectos-title" class="mono label">
+        <b>03</b> Otros proyectos
+      </h2>
+      <span class="mono nota">Trabajos personales · Repositorios públicos</span>
+    </div>
+
+    <div class="otros-lista">
+      {
+        otrosProyectos.map((proyecto, i) => (
+          <a
+            class="otro"
+            href={proyecto.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal
+            style={`--reveal-delay: ${i * 70}ms`}
+          >
+            <div>
+              <div class="otro-nombre">{proyecto.nombre}</div>
+              <p class="otro-desc">{proyecto.descripcion}</p>
+            </div>
+            <span class="otro-meta mono">
+              {proyecto.anio} · {proyecto.lenguaje}
+            </span>
+            <Flecha class="otro-arrow" />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

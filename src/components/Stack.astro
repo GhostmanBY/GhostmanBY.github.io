@@ -1,0 +1,89 @@
+---
+const grupos = [
+  {
+    titulo: 'Backend',
+    items: [
+      'Python',
+      'FastAPI',
+      'SQLAlchemy',
+      'Alembic',
+      'Pydantic',
+      'Django',
+      'Firebase Admin',
+      'Gunicorn',
+      'Uvicorn',
+    ],
+  },
+  {
+    titulo: 'Frontend',
+    items: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Radix UI',
+      'MUI',
+      'TanStack Query',
+      'React Router',
+      'i18next',
+      'Leaflet',
+      'Recharts',
+    ],
+  },
+  {
+    titulo: 'Móvil',
+    items: [
+      'Flutter',
+      'Dart',
+      'Firebase Auth',
+      'Firestore',
+      'Firebase Storage',
+      'Firebase Messaging',
+    ],
+  },
+  {
+    titulo: 'Datos',
+    items: ['PostgreSQL', 'Firestore', 'SQLite'],
+  },
+  {
+    titulo: 'Infra y calidad',
+    items: [
+      'Linux',
+      'Nginx',
+      'systemd',
+      'Docker',
+      'Git',
+      'GitHub',
+      'pytest',
+      'Vitest',
+      'Ruff',
+      'ESLint',
+      'Bruno',
+    ],
+  },
+];
+---
+
+<section class="seccion" id="stack" aria-labelledby="stack-title">
+  <div class="contenedor">
+    <div class="section-bar" data-reveal>
+      <h2 id="stack-title" class="mono label"><b>04</b> Stack</h2>
+      <span class="mono nota">Herramientas que uso en producción</span>
+    </div>
+
+    <div class="stack-lista">
+      {
+        grupos.map((grupo, i) => (
+          <div
+            class="stack-fila"
+            data-reveal
+            style={`--reveal-delay: ${i * 70}ms`}
+          >
+            <h3 class="mono stack-etiqueta">{grupo.titulo}</h3>
+            <p class="stack-items">{grupo.items.join(' · ')}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

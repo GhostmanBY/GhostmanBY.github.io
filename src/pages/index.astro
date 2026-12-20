@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Ledger from '../components/Ledger.astro';
+import Caso from '../components/Caso.astro';
+import OtrosProyectos from '../components/OtrosProyectos.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Stack from '../components/Stack.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import { proyectos } from '../data/proyectos';
+---
+
+<Base>
+  <Header />
+
+  <main id="contenido" tabindex="-1">
+    <span id="inicio" aria-hidden="true"></span>
+    <h1 class="sr-only">Nahuel Romero — Desarrollador Full Stack</h1>
+
+    <SobreMi />
+
+    <section class="seccion" id="trabajo" aria-labelledby="trabajo-title">
+      <div class="contenedor">
+        <div class="section-bar" data-reveal>
+          <h2 id="trabajo-title" class="mono label">
+            <b>02</b> Productos en producción
+          </h2>
+          <span class="mono nota">Appi.AR · Blackfire</span>
+        </div>
+
+        <Ledger />
+
+        {proyectos.map((proyecto) => <Caso proyecto={proyecto} />)}
+      </div>
+    </section>
+
+    <OtrosProyectos />
+    <Stack />
+    <Contacto />
+  </main>
+
+  <Footer />
+
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>

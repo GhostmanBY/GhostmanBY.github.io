@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import type { Captura } from '../data/proyectos';
+
+interface Props {
+  captura: Captura;
+  destacada?: boolean;
+  prioridad?: boolean;
+}
+
+const { captura, destacada = false, prioridad = false } = Astro.props;
+
+const maxWidth = captura.src.width;
+const esMovil = captura.marco === 'movil';
+const candidatos = esMovil ? [360, 480, 720, maxWidth] : [480, 720, 960, 1280, maxWidth];
+const widths = candidatos
+  .filter((w, i, arr) => w <= maxWidth && arr.indexOf(w) === i)
+  .sort((a, b) => a - b);
+
+const sizes = destacada
+  ? '(min-width: 1160px) 1064px, 92vw'
+  : esMovil
+    ? '(min-width: 1160px) 260px, (min-width: 901px) 28vw, (min-width: 721px) 26vw, 64vw'
+    : '(min-width: 1160px) 520px, (min-width: 901px) 42vw, 92vw';
+---
+
+<figure class:list={['captura', destacada && 'captura--destacada']}>
+  <div
+    class:list={[
+      'captura-marco',
+      captura.marco === 'navegador' && 'captura-marco--nav',
+      esMovil && 'captura-marco--movil',
+    ]}
+  >
+    {
+      captura.marco === 'navegador' && (
+        <div class="captura-barra" aria-hidden="true">
+          <span class="captura-puntos">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span class="captura-url">{captura.marcoLabel}</span>
+        </div>
+      )
+    }
+    <Picture
+      src={captura.src}
+      alt={captura.alt}
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={widths}
+      sizes={sizes}
+      loading={prioridad ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={prioridad ? 'high' : undefined}
+    />
+  </div>
+  <figcaption class="captura-pie">
+    <span class="punto-hilo" aria-hidden="true"></span>
+    <span>{captura.pie}</span>
+  </figcaption>
+</figure>

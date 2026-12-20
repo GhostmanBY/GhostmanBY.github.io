@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="seccion contacto" id="contacto" aria-labelledby="contacto-title">
+  <div class="contenedor">
+    <div class="section-bar" data-reveal>
+      <h2 id="contacto-title" class="mono label"><b>05</b> Contacto</h2>
+      <span class="mono nota">Respuesta directa</span>
+    </div>
+
+    <div data-reveal>
+      <p class="contacto-titulo">Escribime y lo vemos.</p>
+
+      <a class="contacto-email" href={`mailto:${site.email}`}>{site.email}</a>
+
+      <div class="contacto-enlaces">
+        <a href={site.github} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

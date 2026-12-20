@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+npm-debug.log*
+
+# Versión anterior del portafolio (se conserva solo en local)
+/index.html
+/styles.css
+/script.js
+/README.md
+/LINKEDIN.md
+
+# Documentación de trabajo interna
+/docs/

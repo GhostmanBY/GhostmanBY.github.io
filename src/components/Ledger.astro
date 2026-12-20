@@ -1,0 +1,34 @@
+---
+import { proyectos } from '../data/proyectos';
+import Flecha from './Flecha.astro';
+---
+
+<div class="contenedor">
+  <div class="ledger">
+    {
+      proyectos.map((proyecto) => (
+        <a
+          class="ledger-row"
+          href={`#caso-${proyecto.slug}`}
+          style={`--hilo: var(--thread-${proyecto.hilo})`}
+          data-reveal
+        >
+          <span class="ledger-index mono">{proyecto.indice}</span>
+          <span class="ledger-proyecto">
+            <span class="ledger-nombre">{proyecto.nombre}</span>
+            <span class="ledger-contexto">{proyecto.contexto}</span>
+          </span>
+          <span class="ledger-desc">{proyecto.ledger}</span>
+          <span class="ledger-estado">
+            <span class="status">
+              <span class="status-dot" aria-hidden="true" />
+              {proyecto.estado}
+            </span>
+          </span>
+          <span class="ledger-anio mono">{proyecto.anio}</span>
+          <Flecha class="ledger-arrow" />
+        </a>
+      ))
+    }
+  </div>
+</div>

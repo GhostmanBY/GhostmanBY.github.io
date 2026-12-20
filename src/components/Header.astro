@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="site-header" data-site-header>
+  <div class="contenedor header-inner">
+    <a class="marca" href="#inicio">
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      {
+        site.nav.map((item) => (
+          <a href={item.href} data-nav={item.id}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      class="menu-toggle mono"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      data-menu-toggle
+    >
+      Menú
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="menu-movil" hidden data-menu-panel>
+  <nav aria-label="Navegación móvil">
+    {
+      site.nav.map((item) => (
+        <a href={item.href} data-nav={item.id}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</div>
