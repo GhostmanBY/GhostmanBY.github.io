@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Ledger from '../components/Ledger.astro';
 import Caso from '../components/Caso.astro';
 import OtrosProyectos from '../components/OtrosProyectos.astro';
 import SobreMi from '../components/SobreMi.astro';
@@ -23,8 +22,6 @@ import { proyectos } from '../data/proyectos';
     <section class="seccion" id="trabajo">
       <div class="contenedor">
         <h2 class="sr-only">Productos en producción</h2>
-
-        <Ledger />
 
         {proyectos.map((proyecto) => <Caso proyecto={proyecto} />)}
       </div>

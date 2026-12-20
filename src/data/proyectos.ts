@@ -29,11 +29,9 @@ export interface Bloque {
 
 export interface Proyecto {
   slug: string;
-  indice: string;
   contexto: string;
   nombre: string;
   statement: string;
-  ledger: string;
   resumen: string;
   estado: 'En producción';
   anio: string;
@@ -51,11 +49,9 @@ export interface Proyecto {
 export const proyectos: Proyecto[] = [
   {
     slug: 'appiar',
-    indice: '01',
     contexto: 'Beemore · Agro apícola',
     nombre: 'Appi.AR',
     statement: 'Gestión apícola de campo, del teléfono al dashboard.',
-    ledger: 'App móvil, dashboard y API para gestión apícola.',
     resumen:
       'Producto de Beemore para gestionar una explotación apícola: la app registra el trabajo de campo y el dashboard web lo ordena.',
     estado: 'En producción',
@@ -117,10 +113,8 @@ export const proyectos: Proyecto[] = [
       },
       {
         titulo: 'Mi trabajo',
-        items: [
-          'App móvil: relevamientos, cosecha, sanidad y tambores, con fotos, videos, ubicación y modo offline.',
-          'Dashboard: apiarios, producción, reportes y exportación a Excel, en tres idiomas.',
-          'API REST: autenticación, datos del negocio y reportes programados.',
+        parrafos: [
+          'Desarrollé las tres piezas del producto. En la app móvil trabajé relevamientos, cosecha, sanidad y tambores, con fotos, videos, ubicación y modo offline; en el dashboard, apiarios, producción, reportes y exportación a Excel en tres idiomas; y en la API, autenticación, datos del negocio y reportes programados.',
         ],
       },
       {
@@ -139,11 +133,9 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: 'blackfire',
-    indice: '02',
     contexto: 'E-commerce · Tienda online',
     nombre: 'Blackfire',
     statement: 'Un e-commerce completo, migrado de Django a FastAPI.',
-    ledger: 'Tienda online, backend y panel de administración.',
     resumen:
       'Tienda online completa: catálogo, pagos con Mercado Pago, envíos y panel de administración.',
     estado: 'En producción',
@@ -185,10 +177,8 @@ export const proyectos: Proyecto[] = [
       },
       {
         titulo: 'Mi trabajo',
-        items: [
-          'Frontend: tienda, cuenta y panel con React, Vite, Tailwind y Radix UI.',
-          'Backend: catálogo, órdenes, pagos, envíos y scraping mayorista con FastAPI y PostgreSQL.',
-          'Deploy: pasé el backend de Django a FastAPI sobre la misma base, con rollback documentado.',
+        parrafos: [
+          'Trabajé en toda la tienda: el frontend con React, Vite, Tailwind y Radix UI, el backend con FastAPI y PostgreSQL para catálogo, órdenes, pagos, envíos y scraping mayorista, y la migración de Django a FastAPI sobre la misma base, con rollback documentado.',
         ],
       },
       {
