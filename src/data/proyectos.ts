@@ -108,7 +108,7 @@ export const proyectos: Proyecto[] = [
       {
         titulo: 'Qué es',
         parrafos: [
-          'Producto de Beemore para el trabajo apícola de campo: app móvil en Flutter (funciona sin conexión), dashboard web en React y API en FastAPI.',
+          'Appi.AR es el producto de Beemore para gestionar una explotación apícola. La app móvil registra el trabajo en el campo —incluso sin conexión— y el dashboard web lo organiza en apiarios, colmenas, producción y reportes.',
         ],
       },
       {
@@ -172,7 +172,7 @@ export const proyectos: Proyecto[] = [
       {
         titulo: 'Qué es',
         parrafos: [
-          'E-commerce completo: catálogo, carrito, cupones, pagos con Mercado Pago, envíos, devoluciones y panel de administración.',
+          'Blackfire es una tienda online completa: vende, cobra con Mercado Pago, gestiona envíos y devoluciones, y administra productos, pedidos y reportes desde su propio panel.',
         ],
       },
       {
