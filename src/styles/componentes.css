@@ -28,7 +28,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--status);
-  box-shadow: 0 0 0 3px rgba(127, 168, 138, 0.14);
+  box-shadow: 0 0 0 3px rgba(127, 181, 154, 0.14);
   animation: pulso 2.8s ease-in-out infinite;
 }
 
@@ -127,7 +127,7 @@
   padding: 6px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(20, 19, 17, 0.82);
+  background: rgba(15, 19, 24, 0.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--ink);
@@ -434,7 +434,7 @@
 }
 
 .modal::backdrop {
-  background: rgba(8, 7, 6, 0.74);
+  background: rgba(6, 9, 12, 0.74);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }

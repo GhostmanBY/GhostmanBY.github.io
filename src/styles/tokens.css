@@ -34,23 +34,23 @@
   color-scheme: dark;
 
   /* Color */
-  --bg: #141311;
-  --bg-elev-1: #1b1917;
-  --bg-elev-2: #221f1c;
-  --ink: #ede7db;
-  --ink-2: #a8a095;
-  --ink-3: #938c80;
-  --line: #2e2a25;
-  --line-strong: #3d3832;
-  --bg-deep: #0f0e0c;
-  --accent: #d9a05b;
-  --accent-soft: rgba(217, 160, 91, 0.14);
-  --accent-line: rgba(217, 160, 91, 0.36);
-  --thread-beemore: #d9a05b;
-  --thread-blackfire: #d06a5e;
-  --status: #7fa88a;
-  --selection: rgba(217, 160, 91, 0.28);
-  --glow: rgba(217, 160, 91, 0.08);
+  --bg: #0f1318;
+  --bg-elev-1: #161b22;
+  --bg-elev-2: #1d242d;
+  --ink: #eef1ec;
+  --ink-2: #b8c0c6;
+  --ink-3: #95a0a8;
+  --line: #2a323c;
+  --line-strong: #3a4552;
+  --bg-deep: #0b0e12;
+  --accent: #e0a165;
+  --accent-soft: rgba(224, 161, 101, 0.14);
+  --accent-line: rgba(224, 161, 101, 0.36);
+  --thread-beemore: #e0a165;
+  --thread-blackfire: #e58a75;
+  --status: #7fb59a;
+  --selection: rgba(224, 161, 101, 0.28);
+  --glow: rgba(224, 161, 101, 0.09);
 
   /* Tipografía */
   --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;

@@ -18,7 +18,7 @@
 
 .topbar {
   border-bottom: 1px solid var(--line);
-  background: rgba(20, 19, 17, 0.72);
+  background: rgba(15, 19, 24, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -380,7 +380,7 @@ html.modal-open .slide {
   padding: 6px;
   border: 1px solid var(--line-strong);
   border-radius: 18px;
-  background: rgba(27, 25, 23, 0.94);
+  background: rgba(22, 27, 34, 0.94);
   box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
