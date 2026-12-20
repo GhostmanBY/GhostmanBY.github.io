@@ -1,7 +1,6 @@
 /* ---------- Ledger de productos vivos ---------- */
 
 .ledger {
-  margin-top: clamp(48px, 8vh, 88px);
   border-top: 1px solid var(--line);
 }
 
@@ -138,6 +137,10 @@
 .caso {
   --hilo: var(--accent);
   scroll-margin-top: 88px;
+}
+
+.ledger + .caso {
+  margin-top: clamp(48px, 8vh, 88px);
 }
 
 .caso + .caso {
