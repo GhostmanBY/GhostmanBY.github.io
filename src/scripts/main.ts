@@ -15,7 +15,7 @@ const sections = sectionIds
 const setActiveNav = (id: string | null) => {
   for (const link of navLinks) {
     if (id && link.dataset.nav === id) {
-      link.setAttribute('aria-current', 'true');
+      link.setAttribute('aria-current', 'location');
     } else {
       link.removeAttribute('aria-current');
     }
@@ -101,6 +101,21 @@ document.addEventListener('click', (event) => {
 window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
   if (event.matches) setMenu(false);
 });
+
+/* ---------- Galerías con scroll horizontal ---------- */
+
+const galerias = Array.from(document.querySelectorAll<HTMLElement>('.capturas-mobile'));
+const syncGalerias = () => {
+  for (const galeria of galerias) {
+    if (galeria.scrollWidth > galeria.clientWidth + 1) {
+      galeria.setAttribute('tabindex', '0');
+    } else {
+      galeria.removeAttribute('tabindex');
+    }
+  }
+};
+syncGalerias();
+window.addEventListener('resize', syncGalerias, { passive: true });
 
 /* ---------- Aparición de bloques ---------- */
 

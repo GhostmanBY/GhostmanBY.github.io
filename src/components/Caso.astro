@@ -52,17 +52,14 @@ const { proyecto } = Astro.props;
           rel="noopener noreferrer"
         >
           {proyecto.enlace.label} <span aria-hidden="true">↗</span>
+          <span class="sr-only"> (se abre en una pestaña nueva)</span>
         </a>
       </dd>
     </div>
   </dl>
 
   <div data-reveal>
-    <Captura
-      captura={proyecto.capturas.principal}
-      destacada
-      prioridad={proyecto.slug === 'appiar'}
-    />
+    <Captura captura={proyecto.capturas.principal} destacada />
   </div>
 
   <div class="caso-bloques">
@@ -97,7 +94,6 @@ const { proyecto } = Astro.props;
         class="capturas-mobile"
         role="region"
         aria-label={`Capturas de la app móvil de ${proyecto.nombre}`}
-        tabindex="0"
       >
         {proyecto.capturas.mobile.map((captura, i) => (
           <div data-reveal style={`--reveal-delay: ${i * 70}ms`}>

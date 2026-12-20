@@ -5,7 +5,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
@@ -106,16 +106,24 @@
 .link-externo {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   min-height: 24px;
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
   text-underline-offset: 5px;
-  transition: text-decoration-color var(--dur-fast) ease;
+  transition:
+    color var(--dur-fast) ease,
+    text-decoration-color var(--dur-fast) ease;
 }
 
 .link-externo:hover {
   text-decoration-color: var(--accent);
+}
+
+.link-externo:active {
+  color: var(--ink);
 }
 
 /* ---------- Capturas ---------- */
@@ -163,7 +171,7 @@
   min-width: 0;
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
   color: var(--ink-2);
   text-overflow: ellipsis;
@@ -195,7 +203,7 @@
   gap: 8px;
   margin-top: 12px;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--ink-3);
 }
@@ -304,7 +312,8 @@
   transition: background var(--dur-fast) ease;
 }
 
-.otro:hover {
+.otro:hover,
+.otro:active {
   background: var(--bg-elev-1);
 }
 
@@ -460,6 +469,7 @@
 .contacto-enlaces a {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   min-height: 44px;
   color: var(--ink-2);
   font-size: 0.9375rem;
@@ -512,6 +522,10 @@
     padding-top: 0;
   }
 
+  .link-externo {
+    min-height: 44px;
+  }
+
   .capturas-secundarias {
     grid-template-columns: 1fr;
   }
@@ -546,6 +560,7 @@
     padding: 4px var(--gutter) 12px;
     scroll-padding-inline: var(--gutter);
     scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -566,10 +581,6 @@
 }
 
 @media (max-width: 560px) {
-  .link-externo {
-    min-height: 44px;
-  }
-
   .caso-meta {
     grid-template-columns: 1fr;
   }

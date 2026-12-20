@@ -16,6 +16,7 @@ export const site = {
     { label: 'Sobre mí', href: '#sobre-mi', id: 'sobre-mi' },
     { label: 'Productos', href: '#trabajo', id: 'trabajo' },
     { label: 'Proyectos', href: '#proyectos', id: 'proyectos' },
+    { label: 'Stack', href: '#stack', id: 'stack' },
     { label: 'Contacto', href: '#contacto', id: 'contacto' },
   ] satisfies NavItem[],
 } as const;

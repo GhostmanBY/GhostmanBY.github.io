@@ -5,10 +5,9 @@ import type { Captura } from '../data/proyectos';
 interface Props {
   captura: Captura;
   destacada?: boolean;
-  prioridad?: boolean;
 }
 
-const { captura, destacada = false, prioridad = false } = Astro.props;
+const { captura, destacada = false } = Astro.props;
 
 const maxWidth = captura.src.width;
 const esMovil = captura.marco === 'movil';
@@ -51,9 +50,8 @@ const sizes = destacada
       fallbackFormat="webp"
       widths={widths}
       sizes={sizes}
-      loading={prioridad ? 'eager' : 'lazy'}
+      loading="lazy"
       decoding="async"
-      fetchpriority={prioridad ? 'high' : undefined}
     />
   </div>
   <figcaption class="captura-pie">

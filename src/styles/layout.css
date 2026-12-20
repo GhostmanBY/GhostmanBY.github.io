@@ -70,11 +70,11 @@
   color: var(--ink);
 }
 
-.nav a[aria-current='true'] {
+.nav a[aria-current] {
   color: var(--ink);
 }
 
-.nav a[aria-current='true']::after {
+.nav a[aria-current]::after {
   content: '';
   position: absolute;
   left: 0;
@@ -88,7 +88,9 @@
   display: none;
   align-items: center;
   gap: 8px;
+  min-width: 88px;
   min-height: 44px;
+  justify-content: center;
   padding: 10px 14px;
   background: none;
   border: 1px solid var(--line-strong);
@@ -131,6 +133,12 @@
   color: var(--ink);
 }
 
+.mobile-nav a[aria-current] {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  color: var(--accent);
+}
+
 .mobile-nav a:last-child {
   border-bottom: none;
 }
@@ -160,6 +168,7 @@
 .section-bar .nota {
   color: var(--ink-3);
   text-align: right;
+  text-wrap: balance;
 }
 
 /* ---------- Footer ---------- */

@@ -9,7 +9,7 @@ interface Props {
   title?: string;
 }
 
-const { title = 'Nahuel Romero — Productos en producción' } = Astro.props;
+const { title = 'Nahuel Romero — Desarrollador de software' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 
@@ -17,7 +17,7 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: 'Desarrollador Full Stack',
+  jobTitle: 'Desarrollador de software',
   email: `mailto:${site.email}`,
   url: canonical.href,
   sameAs: [site.github, site.linkedin],
@@ -65,7 +65,7 @@ const person = {
     <meta property="og:image" content={ogImage.href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Nahuel Romero — Productos en producción" />
+    <meta property="og:image:alt" content="Nahuel Romero — Desarrollador de software" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
