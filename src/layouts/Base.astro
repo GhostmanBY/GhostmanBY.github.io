@@ -4,6 +4,7 @@ import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/componentes.css';
 import { site } from '../data/site';
+import { proyectos } from '../data/proyectos';
 
 interface Props {
   title?: string;
@@ -12,34 +13,108 @@ interface Props {
 const { title = 'Nahuel Romero — Desarrollador de software' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
+const personId = `${canonical.href}#person`;
+const websiteId = `${canonical.href}#website`;
+const pageId = `${canonical.href}#webpage`;
 
-const person = {
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: 'Desarrollador de software',
-  email: `mailto:${site.email}`,
-  url: canonical.href,
-  sameAs: [site.github, site.linkedin],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Mar del Plata',
-    addressCountry: 'AR',
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: canonical.href,
+      name: site.name,
+      description: site.descripcion,
+      inLanguage: 'es-AR',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': pageId,
+      url: canonical.href,
+      name: title,
+      description: site.descripcion,
+      inLanguage: 'es-AR',
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': personId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage.href,
+        width: 1200,
+        height: 630,
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      url: canonical.href,
+      email: `mailto:${site.email}`,
+      jobTitle: 'Desarrollador de software',
+      description:
+        'Desarrollador de software en Mar del Plata. Soluciones web, móviles, de escritorio y servicios.',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mar del Plata',
+        addressCountry: 'AR',
+      },
+      sameAs: [site.github, site.linkedin],
+      knowsAbout: [
+        'Desarrollo web',
+        'Desarrollo móvil',
+        'Desarrollo de escritorio',
+        'APIs REST',
+        'Python',
+        'FastAPI',
+        'React',
+        'Flutter',
+        'PostgreSQL',
+        'Linux',
+      ],
+      mainEntityOfPage: { '@id': pageId },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${canonical.href}#proyectos`,
+      name: 'Productos en producción',
+      itemListElement: proyectos.map((proyecto, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name: proyecto.nombre,
+          url: proyecto.enlace.href,
+          description: proyecto.resumen,
+          contributor: { '@id': personId },
+        },
+      })),
+    },
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={site.descripcion} />
     <meta name="author" content={site.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#141311" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="geo.region" content="AR-B" />
+    <meta name="geo.placename" content="Mar del Plata, Argentina" />
     <link rel="canonical" href={canonical.href} />
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="me" href={site.github} />
+    <link rel="me" href={site.linkedin} />
 
     <link
       rel="preload"
@@ -56,27 +131,35 @@ const person = {
       crossorigin
     />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={site.descripcion} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:secure_url" content={ogImage.href} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Nahuel Romero — Desarrollador de software" />
+    <meta property="profile:first_name" content="Nahuel" />
+    <meta property="profile:last_name" content="Romero" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={site.descripcion} />
     <meta name="twitter:image" content={ogImage.href} />
+    <meta name="twitter:image:alt" content="Nahuel Romero — Desarrollador de software" />
 
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+    />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>

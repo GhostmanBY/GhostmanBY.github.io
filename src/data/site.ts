@@ -11,7 +11,7 @@ export const site = {
   github: 'https://github.com/GhostmanBY',
   linkedin: 'https://www.linkedin.com/in/nahuel-romero-778b1a309/',
   descripcion:
-    'Portafolio de Nahuel Romero. Desarrollo full-stack y despliegue de Appi.AR para Beemore y Blackfire: productos reales en producción.',
+    'Portafolio de Nahuel Romero, desarrollador de software: casos reales en producción como Appi.AR (Beemore) y Blackfire. Web, móvil, escritorio y servicios.',
   nav: [
     { label: 'Sobre mí', href: '#sobre-mi', id: 'sobre-mi' },
     { label: 'Productos', href: '#trabajo', id: 'trabajo' },
