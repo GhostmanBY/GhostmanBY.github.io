@@ -7,9 +7,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "npm run build && gh-pages -d dist --dotfiles"
   },
   "dependencies": {
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
