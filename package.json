@@ -8,12 +8,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "npm run build && gh-pages -d dist --dotfiles"
+    "deploy": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "astro": "^7.5.2"
-  },
-  "devDependencies": {
-    "gh-pages": "^6.3.0"
   }
 }
