@@ -75,7 +75,7 @@ const { proyecto } = Astro.props;
         >
           <h4 class="bloque-etiqueta mono">{bloque.titulo}</h4>
           <div class="bloque-cuerpo">
-            {bloque.parrafos.map((parrafo) => (
+            {bloque.parrafos?.map((parrafo) => (
               <p>{parrafo}</p>
             ))}
             {bloque.items && (
