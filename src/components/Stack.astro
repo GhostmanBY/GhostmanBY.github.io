@@ -56,21 +56,26 @@ const grupos = [
 ];
 ---
 
-<section class="seccion" id="stack" aria-labelledby="stack-title">
-  <div class="contenedor">
-    <div class="section-bar" data-reveal>
-      <h2 id="stack-title" class="mono label"><b>03</b> Stack</h2>
-      <span class="mono nota">Herramientas que uso en producción</span>
-    </div>
+<section
+  class="slide"
+  id="stack"
+  role="tabpanel"
+  aria-labelledby="tab-stack"
+  data-slide
+>
+  <div class="wrap slide-inner">
+    <header class="slide-head">
+      <div class="slide-head-left">
+        <span class="mono slide-num">04</span>
+        <h2 class="slide-title">Stack</h2>
+      </div>
+      <span class="mono slide-note">Herramientas que uso en producción</span>
+    </header>
 
     <div class="stack-lista">
       {
         grupos.map((grupo, i) => (
-          <div
-            class="stack-fila"
-            data-reveal
-            style={`--reveal-delay: ${i * 70}ms`}
-          >
+          <div class="stack-fila" style={`--i: ${i}`}>
             <h3 class="mono stack-etiqueta">{grupo.titulo}</h3>
             <p class="stack-items">{grupo.items.join(' · ')}</p>
           </div>

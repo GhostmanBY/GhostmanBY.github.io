@@ -1,38 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Caso from '../components/Caso.astro';
-import OtrosProyectos from '../components/OtrosProyectos.astro';
+import NavDock from '../components/NavDock.astro';
 import SobreMi from '../components/SobreMi.astro';
+import Productos from '../components/Productos.astro';
+import OtrosProyectos from '../components/OtrosProyectos.astro';
 import Stack from '../components/Stack.astro';
 import Contacto from '../components/Contacto.astro';
-import Footer from '../components/Footer.astro';
+import ProductoDialog from '../components/ProductoDialog.astro';
+import OtroDialog from '../components/OtroDialog.astro';
 import { proyectos } from '../data/proyectos';
+import { otrosProyectos } from '../data/otros';
 ---
 
 <Base>
-  <Header />
+  <div class="app">
+    <Header />
 
-  <main id="contenido" tabindex="-1">
-    <span id="inicio" aria-hidden="true"></span>
-    <h1 class="sr-only">Nahuel Romero — Desarrollador de software</h1>
+    <main class="deck" id="contenido" tabindex="-1" data-deck>
+      <h1 class="sr-only">Nahuel Romero — Desarrollador de software</h1>
 
-    <SobreMi />
+      <SobreMi />
+      <Productos />
+      <OtrosProyectos />
+      <Stack />
+      <Contacto />
+    </main>
 
-    <section class="seccion" id="trabajo">
-      <div class="contenedor">
-        <h2 class="sr-only">Productos en producción</h2>
+    <div class="dock-wrap">
+      <NavDock />
+    </div>
+  </div>
 
-        {proyectos.map((proyecto) => <Caso proyecto={proyecto} />)}
-      </div>
-    </section>
-
-    <OtrosProyectos />
-    <Stack />
-    <Contacto />
-  </main>
-
-  <Footer />
+  {proyectos.map((proyecto) => <ProductoDialog proyecto={proyecto} />)}
+  {otrosProyectos.map((proyecto, i) => <OtroDialog proyecto={proyecto} indice={i} />)}
 
   <script>
     import '../scripts/main';

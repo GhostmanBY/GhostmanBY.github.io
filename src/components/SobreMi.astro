@@ -1,30 +1,53 @@
 ---
+import Flecha from './Flecha.astro';
 ---
 
-<section class="seccion" id="sobre-mi" aria-labelledby="sobre-title">
-  <div class="contenedor">
-    <div class="section-bar" data-reveal>
-      <h2 id="sobre-title" class="mono label"><b>01</b> Sobre mí</h2>
-      <span class="mono nota">Desarrollo de software de punta a punta</span>
-    </div>
+<section
+  class="slide is-active"
+  id="sobre-mi"
+  role="tabpanel"
+  aria-labelledby="tab-sobre-mi"
+  data-slide
+>
+  <div class="wrap slide-inner">
+    <header class="slide-head">
+      <div class="slide-head-left">
+        <span class="mono slide-num">01</span>
+        <h2 class="slide-title">Sobre mí</h2>
+      </div>
+      <span class="mono slide-note">Desarrollo de software de punta a punta</span>
+    </header>
 
-    <div class="sobre-grid" data-reveal>
-      <p class="mono sobre-etiqueta">Perfil</p>
-      <div class="sobre-cuerpo">
-        <p class="sobre-lead">Desarrollador de software</p>
+    <div class="about-grid">
+      <div>
+        <p class="mono mini-label">Perfil</p>
+        <p class="display">Desarrollador de <em>software.</em></p>
+      </div>
+
+      <div class="about-copy">
+        <p class="about-lead">
+          Desarrollo soluciones web, móviles, de escritorio y servicios.
+        </p>
         <p>
-          Desarrollo soluciones web, móviles, de escritorio y servicios. Antes de
-          escribir código me interesa entender el negocio y el problema real.
+          Antes de escribir código me interesa entender el negocio y el problema
+          real.
         </p>
         <p>
           Me involucro en todo el ciclo —diseño, implementación, pruebas,
           documentación y puesta en producción— y trabajo con autonomía y
           criterio, también en las decisiones del producto.
         </p>
-        <p class="sobre-datos mono">
-          <span class="punto-hilo" aria-hidden="true"></span>
-          Mar del Plata, Argentina
-        </p>
+
+        <div class="about-foot">
+          <span class="pill mono">
+            <span class="dot" aria-hidden="true"></span>
+            Mar del Plata, Argentina
+          </span>
+          <button class="mono btn-ghost" type="button" data-slide-link="trabajo">
+            Ver productos
+            <Flecha />
+          </button>
+        </div>
       </div>
     </div>
   </div>

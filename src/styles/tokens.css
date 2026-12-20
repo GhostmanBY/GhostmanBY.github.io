@@ -42,8 +42,10 @@
   --ink-3: #938c80;
   --line: #2e2a25;
   --line-strong: #3d3832;
+  --bg-deep: #0f0e0c;
   --accent: #d9a05b;
   --accent-soft: rgba(217, 160, 91, 0.14);
+  --accent-line: rgba(217, 160, 91, 0.36);
   --thread-beemore: #d9a05b;
   --thread-blackfire: #d06a5e;
   --status: #7fa88a;
@@ -73,10 +75,11 @@
   --space-9: 96px;
   --space-10: 128px;
 
-  --container: 1160px;
-  --gutter: clamp(20px, 5vw, 48px);
-  --section-y: clamp(72px, 10vh, 128px);
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
   --radius: 4px;
+  --radius-card: 14px;
+  --slide-pad: clamp(16px, 3.2vh, 34px);
 
   /* Movimiento */
   --dur-fast: 180ms;

@@ -3,36 +3,47 @@ import { otrosProyectos } from '../data/otros';
 import Flecha from './Flecha.astro';
 ---
 
-<section class="seccion" id="proyectos" aria-labelledby="proyectos-title">
-  <div class="contenedor">
-    <div class="section-bar" data-reveal>
-      <h2 id="proyectos-title" class="mono label">
-        <b>02</b> Otros proyectos
-      </h2>
-      <span class="mono nota">Trabajos personales · Repositorios públicos</span>
-    </div>
+<section
+  class="slide"
+  id="proyectos"
+  role="tabpanel"
+  aria-labelledby="tab-proyectos"
+  data-slide
+>
+  <div class="wrap slide-inner">
+    <header class="slide-head">
+      <div class="slide-head-left">
+        <span class="mono slide-num">03</span>
+        <h2 class="slide-title">Otros proyectos</h2>
+      </div>
+      <span class="mono slide-note">
+        Trabajos personales · Repositorios públicos
+      </span>
+    </header>
 
-    <div class="otros-lista">
+    <div class="otros-grid">
       {
         otrosProyectos.map((proyecto, i) => (
-          <a
-            class="otro"
-            href={proyecto.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-reveal
-            style={`--reveal-delay: ${i * 70}ms`}
-          >
-            <div>
-              <div class="otro-nombre">{proyecto.nombre}</div>
-              <p class="otro-desc">{proyecto.descripcion}</p>
-            </div>
-            <span class="otro-meta mono">
-              {proyecto.anio} · {proyecto.lenguaje}
+          <article class="otro-card">
+            <span class="mono otro-num" aria-hidden="true">
+              0{i + 1}
             </span>
-            <Flecha class="otro-arrow" />
-            <span class="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
+            <h3 class="otro-nombre">{proyecto.nombre}</h3>
+            <p class="mono otro-meta">
+              {proyecto.anio} · {proyecto.lenguaje}
+            </p>
+            <span class="otro-cta mono">
+              Ver proyecto
+              <Flecha />
+            </span>
+            <button
+              class="producto-hit"
+              type="button"
+              data-dialog-open={`dialog-otro-${i}`}
+              aria-haspopup="dialog"
+              aria-label={`Ver ${proyecto.nombre}`}
+            />
+          </article>
         ))
       }
     </div>

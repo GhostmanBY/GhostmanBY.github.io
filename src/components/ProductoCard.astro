@@ -1,0 +1,64 @@
+---
+import { Picture } from 'astro:assets';
+import type { Proyecto } from '../data/proyectos';
+import Flecha from './Flecha.astro';
+
+interface Props {
+  proyecto: Proyecto;
+  indice: number;
+}
+
+const { proyecto, indice } = Astro.props;
+const captura = proyecto.capturas.principal;
+const maxWidth = captura.src.width;
+const widths = [480, 720, 960, 1280, maxWidth]
+  .filter((w, i, arr) => w <= maxWidth && arr.indexOf(w) === i)
+  .sort((a, b) => a - b);
+---
+
+<article class="producto-card" style={`--hilo: var(--thread-${proyecto.hilo})`}>
+  <div class="producto-shot">
+    <Picture
+      src={captura.src}
+      alt={`Captura de ${proyecto.nombre}: ${captura.pie}`}
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={widths}
+      sizes="(min-width: 901px) 46vw, 92vw"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="producto-badge mono">
+      <span class="status-dot" aria-hidden="true"></span>
+      {proyecto.estado}
+    </span>
+  </div>
+
+  <div class="producto-body">
+    <p class="mono producto-kicker">
+      <span class="dot" aria-hidden="true"></span>
+      {proyecto.contexto}
+    </p>
+    <h3 class="producto-nombre">
+      <span class="mono producto-num" aria-hidden="true">0{indice + 1}</span>
+      {proyecto.nombre}
+    </h3>
+    <p class="producto-statement">{proyecto.statement}</p>
+
+    <div class="producto-foot">
+      <span class="mono producto-rol">{proyecto.rol}</span>
+      <span class="producto-cta mono">
+        Ver caso
+        <Flecha />
+      </span>
+    </div>
+  </div>
+
+  <button
+    class="producto-hit"
+    type="button"
+    data-dialog-open={`dialog-${proyecto.slug}`}
+    aria-haspopup="dialog"
+    aria-label={`Ver el caso de ${proyecto.nombre}`}
+  ></button>
+</article>

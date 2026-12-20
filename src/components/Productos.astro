@@ -1,0 +1,28 @@
+---
+import { proyectos } from '../data/proyectos';
+import ProductoCard from './ProductoCard.astro';
+---
+
+<section
+  class="slide"
+  id="trabajo"
+  role="tabpanel"
+  aria-labelledby="tab-trabajo"
+  data-slide
+>
+  <div class="wrap slide-inner">
+    <header class="slide-head">
+      <div class="slide-head-left">
+        <span class="mono slide-num">02</span>
+        <h2 class="slide-title">Productos en producción</h2>
+      </div>
+      <span class="mono slide-note">
+        Casos reales · Tocá una tarjeta para ver el detalle
+      </span>
+    </header>
+
+    <div class="productos-grid">
+      {proyectos.map((proyecto, i) => <ProductoCard proyecto={proyecto} indice={i} />)}
+    </div>
+  </div>
+</section>

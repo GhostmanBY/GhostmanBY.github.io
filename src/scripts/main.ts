@@ -1,111 +1,13 @@
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const deck = document.querySelector<HTMLElement>('[data-deck]');
+const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
+const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slide-tab]'));
+const currentLabel = document.querySelector<HTMLElement>('[data-slide-current]');
+const slideIds = slides.map((slide) => slide.id);
 
-const header = document.querySelector<HTMLElement>('[data-site-header]');
+const pad = (value: number) => String(value).padStart(2, '0');
 
-/* ---------- Navegación activa ---------- */
-
-const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
-const sectionIds = navLinks
-  .map((link) => link.dataset.nav)
-  .filter((id, index, list): id is string => Boolean(id) && list.indexOf(id) === index);
-const sections = sectionIds
-  .map((id) => document.getElementById(id))
-  .filter((section): section is HTMLElement => section !== null);
-
-const setActiveNav = (id: string | null) => {
-  for (const link of navLinks) {
-    if (id && link.dataset.nav === id) {
-      link.setAttribute('aria-current', 'location');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  }
-};
-
-const updateActiveNav = () => {
-  if (sections.length === 0) return;
-  const atBottom =
-    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  if (atBottom) {
-    setActiveNav(sections[sections.length - 1].id);
-    return;
-  }
-
-  const marker = window.scrollY + window.innerHeight * 0.35;
-  let current: string | null = null;
-  for (const section of sections) {
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    if (top <= marker) current = section.id;
-  }
-  setActiveNav(current);
-};
-
-/* ---------- Header y scroll ---------- */
-
-let ticking = false;
-const onScroll = () => {
-  header?.classList.toggle('is-scrolled', window.scrollY > 16);
-  updateActiveNav();
-  ticking = false;
-};
-
-window.addEventListener(
-  'scroll',
-  () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(onScroll);
-  },
-  { passive: true },
-);
-
-onScroll();
-
-/* ---------- Menú móvil ---------- */
-
-const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-const menuPanel = document.querySelector<HTMLElement>('[data-menu-panel]');
-
-const setMenu = (open: boolean, returnFocus = false) => {
-  if (!menuToggle || !menuPanel) return;
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.textContent = open ? 'Cerrar' : 'Menú';
-  menuPanel.hidden = !open;
-  if (returnFocus) menuToggle.focus();
-};
-
-const isMenuOpen = () => menuToggle?.getAttribute('aria-expanded') === 'true';
-
-menuToggle?.addEventListener('click', () => {
-  setMenu(!isMenuOpen());
-});
-
-menuPanel?.addEventListener('click', (event) => {
-  if ((event.target as HTMLElement).closest('a')) setMenu(false);
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && isMenuOpen()) {
-    setMenu(false, true);
-  }
-});
-
-document.addEventListener('click', (event) => {
-  if (!menuToggle || !menuPanel || !isMenuOpen()) return;
-  const target = event.target as Node;
-  if (!menuPanel.contains(target) && !menuToggle.contains(target)) {
-    setMenu(false);
-  }
-});
-
-window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
-  if (event.matches) setMenu(false);
-});
-
-/* ---------- Galerías con scroll horizontal ---------- */
-
-const galerias = Array.from(document.querySelectorAll<HTMLElement>('.capturas-mobile'));
 const syncGalerias = () => {
+  const galerias = Array.from(document.querySelectorAll<HTMLElement>('.capturas-mobile'));
   for (const galeria of galerias) {
     if (galeria.scrollWidth > galeria.clientWidth + 1) {
       galeria.setAttribute('tabindex', '0');
@@ -114,25 +16,268 @@ const syncGalerias = () => {
     }
   }
 };
+
+interface SetActiveOptions {
+  focusTab?: boolean;
+  moveFocus?: boolean;
+  updateHash?: boolean;
+}
+
+let activeId = '';
+
+const setActive = (
+  id: string,
+  { focusTab = false, moveFocus = false, updateHash = true }: SetActiveOptions = {},
+) => {
+  const index = slideIds.indexOf(id);
+  if (index === -1) return;
+  activeId = id;
+
+  for (const slide of slides) {
+    const isActive = slide.id === id;
+    slide.classList.toggle('is-active', isActive);
+    slide.toggleAttribute('inert', !isActive);
+    if (isActive) {
+      slide.removeAttribute('aria-hidden');
+      slide.scrollTop = 0;
+    } else {
+      slide.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  for (const tab of tabs) {
+    const isActive = tab.dataset.slideTab === id;
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+  }
+
+  if (focusTab) {
+    tabs.find((tab) => tab.dataset.slideTab === id)?.focus();
+  }
+
+  if (currentLabel) currentLabel.textContent = pad(index + 1);
+
+  if (updateHash && window.location.hash !== `#${id}`) {
+    history.replaceState(null, '', `#${id}`);
+  }
+
+  if (moveFocus) {
+    document.getElementById(id)?.focus({ preventScroll: true });
+  }
+};
+
+const goTo = (index: number, options: SetActiveOptions = {}) => {
+  const clamped = Math.max(0, Math.min(slideIds.length - 1, index));
+  const id = slideIds[clamped];
+  if (!id || id === activeId) return;
+  setActive(id, options);
+};
+
+const step = (delta: number, options: SetActiveOptions = {}) => {
+  const index = slideIds.indexOf(activeId);
+  if (index === -1) return;
+  goTo(index + delta, options);
+};
+
+for (const slide of slides) slide.tabIndex = -1;
+
+/* ---------- Estado inicial y hash ---------- */
+
+const initialId = window.location.hash.replace('#', '');
+setActive(slideIds.includes(initialId) ? initialId : (slideIds[0] ?? ''), {
+  updateHash: false,
+});
+
+window.addEventListener('hashchange', () => {
+  const id = window.location.hash.replace('#', '');
+  if (slideIds.includes(id) && id !== activeId) setActive(id);
+});
+
+/* ---------- Tabs del dock ---------- */
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => {
+    const id = tab.dataset.slideTab;
+    if (id) setActive(id);
+  });
+}
+
+const tablist = document.querySelector<HTMLElement>('[role="tablist"]');
+tablist?.addEventListener('keydown', (event) => {
+  const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+  if (current === -1) return;
+  let next: number | null = null;
+  switch (event.key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      next = (current + 1) % tabs.length;
+      break;
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      next = (current - 1 + tabs.length) % tabs.length;
+      break;
+    case 'Home':
+      next = 0;
+      break;
+    case 'End':
+      next = tabs.length - 1;
+      break;
+    default:
+      return;
+  }
+  event.preventDefault();
+  event.stopPropagation();
+  const id = tabs[next]?.dataset.slideTab;
+  if (id) setActive(id, { focusTab: true });
+});
+
+/* ---------- Enlaces internos ---------- */
+
+const slideLinks = Array.from(document.querySelectorAll<HTMLElement>('[data-slide-link]'));
+for (const link of slideLinks) {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const id = link.dataset.slideLink;
+    if (!id) return;
+    if (id === activeId) {
+      document.getElementById(id)?.focus({ preventScroll: true });
+      return;
+    }
+    setActive(id, { moveFocus: true });
+  });
+}
+
+/* ---------- Teclado global ---------- */
+
+const hasOpenDialog = () => document.querySelector('dialog[open]') !== null;
+
+document.addEventListener('keydown', (event) => {
+  if (hasOpenDialog()) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const target = event.target as HTMLElement | null;
+  if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (target?.closest('[role="tablist"]')) return;
+
+  switch (event.key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+    case 'PageDown':
+      event.preventDefault();
+      step(1, { moveFocus: true });
+      break;
+    case 'ArrowLeft':
+    case 'ArrowUp':
+    case 'PageUp':
+      event.preventDefault();
+      step(-1, { moveFocus: true });
+      break;
+    case 'Home':
+      event.preventDefault();
+      goTo(0, { moveFocus: true });
+      break;
+    case 'End':
+      event.preventDefault();
+      goTo(slideIds.length - 1, { moveFocus: true });
+      break;
+    default:
+      return;
+  }
+});
+
+/* ---------- Gesto táctil horizontal ---------- */
+
+let touchStart: { x: number; y: number; time: number } | null = null;
+
+deck?.addEventListener(
+  'touchstart',
+  (event) => {
+    if (event.touches.length !== 1) {
+      touchStart = null;
+      return;
+    }
+    const touch = event.touches[0];
+    touchStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+  },
+  { passive: true },
+);
+
+deck?.addEventListener(
+  'touchend',
+  (event) => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStart.x;
+    const dy = touch.clientY - touchStart.y;
+    const elapsed = Date.now() - touchStart.time;
+    touchStart = null;
+    if (elapsed > 700 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    step(dx < 0 ? 1 : -1, { updateHash: true, moveFocus: true });
+  },
+  { passive: true },
+);
+
+/* ---------- Dialogs ---------- */
+
+const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>('[data-dialog]'));
+let dialogOpener: HTMLElement | null = null;
+
+const focusableIn = (dialog: HTMLDialogElement) =>
+  Array.from(
+    dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((element) => element.getClientRects().length > 0);
+
+for (const dialog of dialogs) {
+  dialog.addEventListener('close', () => {
+    if (!hasOpenDialog()) document.documentElement.classList.remove('modal-open');
+    if (dialogOpener && dialogOpener.isConnected) {
+      dialogOpener.focus({ preventScroll: true });
+    }
+    dialogOpener = null;
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const focusable = focusableIn(dialog);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+
+    if (event.shiftKey && (active === first || active === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  for (const closeButton of dialog.querySelectorAll<HTMLButtonElement>('[data-dialog-close]')) {
+    closeButton.addEventListener('click', () => dialog.close());
+  }
+}
+
+const openButtons = Array.from(document.querySelectorAll<HTMLElement>('[data-dialog-open]'));
+for (const button of openButtons) {
+  button.addEventListener('click', () => {
+    const dialog = document.getElementById(
+      button.dataset.dialogOpen ?? '',
+    ) as HTMLDialogElement | null;
+    if (!dialog || dialog.open) return;
+    dialogOpener = button;
+    document.documentElement.classList.add('modal-open');
+    dialog.showModal();
+    syncGalerias();
+  });
+}
+
+/* ---------- Galerías con scroll horizontal ---------- */
+
 syncGalerias();
 window.addEventListener('resize', syncGalerias, { passive: true });
-
-/* ---------- Aparición de bloques ---------- */
-
-const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-
-if (reducedMotion || !('IntersectionObserver' in window)) {
-  for (const item of revealItems) item.classList.add('is-visible');
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
-  );
-  for (const item of revealItems) revealObserver.observe(item);
-}
