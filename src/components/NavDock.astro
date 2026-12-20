@@ -15,7 +15,8 @@ const iconos: Record<string, string> = {
 };
 ---
 
-<nav class="dock" aria-label="Secciones del portafolio">
+<nav class="dock" aria-label="Secciones del portafolio" data-dock>
+  <span class="dock-progress" aria-hidden="true"></span>
   <div class="dock-list" role="tablist" aria-label="Secciones">
     {
       site.nav.map((item, index) => (

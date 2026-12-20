@@ -2,6 +2,7 @@ const deck = document.querySelector<HTMLElement>('[data-deck]');
 const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
 const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slide-tab]'));
 const currentLabel = document.querySelector<HTMLElement>('[data-slide-current]');
+const dock = document.querySelector<HTMLElement>('[data-dock]');
 const slideIds = slides.map((slide) => slide.id);
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -33,9 +34,11 @@ const setActive = (
   if (index === -1) return;
   activeId = id;
 
-  for (const slide of slides) {
+  slides.forEach((slide, slideIndex) => {
     const isActive = slide.id === id;
     slide.classList.toggle('is-active', isActive);
+    slide.classList.toggle('is-before', slideIndex < index);
+    slide.classList.toggle('is-after', slideIndex > index);
     slide.toggleAttribute('inert', !isActive);
     if (isActive) {
       slide.removeAttribute('aria-hidden');
@@ -43,7 +46,7 @@ const setActive = (
     } else {
       slide.setAttribute('aria-hidden', 'true');
     }
-  }
+  });
 
   for (const tab of tabs) {
     const isActive = tab.dataset.slideTab === id;
@@ -56,6 +59,11 @@ const setActive = (
   }
 
   if (currentLabel) currentLabel.textContent = pad(index + 1);
+
+  if (dock) {
+    const progress = ((index + 1) / slideIds.length) * 100;
+    dock.style.setProperty('--dock-progress', `${progress}%`);
+  }
 
   if (updateHash && window.location.hash !== `#${id}`) {
     history.replaceState(null, '', `#${id}`);
@@ -183,6 +191,64 @@ document.addEventListener('keydown', (event) => {
       return;
   }
 });
+
+/* ---------- Rueda del mouse: avance horizontal del main ---------- */
+
+let wheelAccum = 0;
+let wheelLockedUntil = 0;
+let wheelLastEvent = 0;
+
+deck?.addEventListener(
+  'wheel',
+  (event) => {
+    if (hasOpenDialog() || event.ctrlKey) return;
+
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    const rawDelta = horizontal ? event.deltaX : event.deltaY;
+    const unit =
+      event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? (deck.clientHeight || 800) : 1;
+    const delta = rawDelta * unit;
+
+    // Si la diapositiva activa necesita scroll vertical propio (pantallas bajas),
+    // dejamos que el navegador la desplace hasta llegar al borde.
+    if (!horizontal) {
+      const activeSlide = document.getElementById(activeId);
+      if (activeSlide && activeSlide.scrollHeight > activeSlide.clientHeight + 1) {
+        const atTop = activeSlide.scrollTop <= 0;
+        const atBottom =
+          activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 1;
+        if ((delta < 0 && !atTop) || (delta > 0 && !atBottom)) return;
+      }
+    }
+
+    event.preventDefault();
+
+    const now = performance.now();
+    const idle = now - wheelLastEvent;
+    wheelLastEvent = now;
+
+    if (now < wheelLockedUntil) {
+      // Extendemos el bloqueo mientras llegan eventos (inercia del trackpad)
+      // para no saltar varias diapositivas de una sola vez.
+      wheelLockedUntil = Math.max(wheelLockedUntil, now + 120);
+      wheelAccum = 0;
+      return;
+    }
+
+    // Un cambio brusco de dirección reinicia la acumulación.
+    if (wheelAccum !== 0 && Math.sign(delta) !== Math.sign(wheelAccum)) wheelAccum = 0;
+    if (idle > 200) wheelAccum = 0;
+    wheelAccum += delta;
+
+    if (Math.abs(wheelAccum) < 30) return;
+
+    const direction = wheelAccum > 0 ? 1 : -1;
+    wheelAccum = 0;
+    wheelLockedUntil = now + 600;
+    step(direction, { moveFocus: true });
+  },
+  { passive: false },
+);
 
 /* ---------- Gesto táctil horizontal ---------- */
 
