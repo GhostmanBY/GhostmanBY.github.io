@@ -135,9 +135,9 @@ export const proyectos: Proyecto[] = [
     slug: 'blackfire',
     contexto: 'E-commerce · Tienda online',
     nombre: 'Blackfire',
-    statement: 'Un e-commerce completo, migrado de Django a FastAPI.',
+    statement: 'Tienda online completa, del catálogo al panel.',
     resumen:
-      'Tienda online completa: catálogo, pagos con Mercado Pago, envíos y panel de administración.',
+      'Catálogo, pagos con Mercado Pago, envíos y panel de administración.',
     estado: 'En producción',
     anio: '2026',
     rol: 'Frontend · Backend · Deploy',
