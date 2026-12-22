@@ -83,6 +83,8 @@
 
   /* Movimiento */
   --dur-fast: 180ms;
+  --dur-navigation: 360ms;
   --dur-reveal: 600ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-navigation: cubic-bezier(0.3, 0, 0.2, 1);
 }

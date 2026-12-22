@@ -121,16 +121,16 @@
   scrollbar-color: var(--line-strong) transparent;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(48px);
+  transform: translateX(32px);
   pointer-events: none;
   transition:
-    opacity 340ms var(--ease),
-    transform 460ms var(--ease),
-    visibility 0s linear 460ms;
+    opacity var(--dur-navigation) var(--ease-navigation),
+    transform var(--dur-navigation) var(--ease-navigation),
+    visibility 0s linear var(--dur-navigation);
 }
 
 .slide.is-before {
-  transform: translateX(-48px);
+  transform: translateX(-32px);
 }
 
 .slide.is-active {
@@ -400,7 +400,14 @@ html.modal-open .slide {
   border-right: 1px solid var(--accent-line);
   background: linear-gradient(90deg, var(--accent-soft), rgba(224, 161, 101, 0.07));
   pointer-events: none;
-  transition: width 480ms var(--ease);
+  transition: width var(--dur-navigation) var(--ease-navigation);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .dock-progress {
+    transition-property: none;
+  }
 }
 
 .dock-list {
